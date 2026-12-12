@@ -1,0 +1,4 @@
+preview,filename,target,pred,label38,score
+error_healthy.jpg,Train_903.jpg,healthy,other,"Pepper,_bell___healthy",0.974675476551056
+error_rust.jpg,Train_184.jpg,rust,black_rot,Apple___Black_rot,0.9724312424659728
+error_scab.jpg,Train_1062.jpg,scab,other,"Pepper,_bell___Bacterial_spot",0.9197188019752502
