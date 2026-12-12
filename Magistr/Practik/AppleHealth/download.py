@@ -4,6 +4,9 @@ from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
 from time import sleep
+import ssl
+
+import certifi
 
 ROOT = Path(__file__).resolve().parent
 HF = 'https://huggingface.co/'
@@ -24,12 +27,15 @@ def fetch(url, dest):
     dest.parent.mkdir(exist_ok=True)
     if dest.exists():
         return
+    # Добавляем корневые сертификаты certifi к доверенным сертификатам Python.
+    context = ssl.create_default_context()
+    context.load_verify_locations(cafile=certifi.where())
     temp = dest.with_suffix('.part')
     for attempt in range(3):
         try:
             print('Загрузка', dest.name, flush=True)
             digest = sha256()
-            with urlopen(url, timeout=120) as response, temp.open('wb') as stream:
+            with urlopen(url, timeout=120, context=context) as response, temp.open('wb') as stream:
                 while chunk := response.read(1024 * 1024):
                     stream.write(chunk)
                     digest.update(chunk)
